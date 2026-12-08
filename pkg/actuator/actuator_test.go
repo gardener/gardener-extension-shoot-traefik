@@ -17,7 +17,6 @@ import (
 	"k8s.io/apimachinery/pkg/runtime/serializer"
 	"k8s.io/client-go/kubernetes/scheme"
 	"k8s.io/component-base/featuregate"
-	"k8s.io/utils/ptr"
 
 	"github.com/gardener/gardener-extension-shoot-traefik/imagevector"
 	"github.com/gardener/gardener-extension-shoot-traefik/pkg/actuator"
@@ -120,7 +119,7 @@ var _ = Describe("Actuator", Ordered, func() {
 			Spec: extensionsv1alpha1.ExtensionSpec{
 				DefaultSpec: extensionsv1alpha1.DefaultSpec{
 					Type:  actuator.ExtensionType,
-					Class: ptr.To(extensionsv1alpha1.ExtensionClassShoot),
+					Class: new(extensionsv1alpha1.ExtensionClassShoot),
 				},
 			},
 		}
@@ -176,7 +175,7 @@ var _ = Describe("Actuator", Ordered, func() {
 	It("should succeed on Reconcile", func() {
 		// Update shoot to have purpose evaluation
 		shootWithPurpose := shoot.DeepCopy()
-		shootWithPurpose.Spec.Purpose = ptr.To(corev1beta1.ShootPurposeEvaluation)
+		shootWithPurpose.Spec.Purpose = new(corev1beta1.ShootPurposeEvaluation)
 		shootWithPurposeData, err := json.Marshal(shootWithPurpose)
 		Expect(err).NotTo(HaveOccurred())
 
@@ -212,7 +211,7 @@ var _ = Describe("Actuator", Ordered, func() {
 	It("should succeed on Restore", func() {
 		// Update shoot to have purpose evaluation
 		shootWithPurpose := shoot.DeepCopy()
-		shootWithPurpose.Spec.Purpose = ptr.To(corev1beta1.ShootPurposeEvaluation)
+		shootWithPurpose.Spec.Purpose = new(corev1beta1.ShootPurposeEvaluation)
 		shootWithPurposeData, err := json.Marshal(shootWithPurpose)
 		Expect(err).NotTo(HaveOccurred())
 
@@ -234,7 +233,7 @@ var _ = Describe("Actuator", Ordered, func() {
 	It("should succeed on Migrate", func() {
 		// Update shoot to have purpose evaluation
 		shootWithPurpose := shoot.DeepCopy()
-		shootWithPurpose.Spec.Purpose = ptr.To(corev1beta1.ShootPurposeEvaluation)
+		shootWithPurpose.Spec.Purpose = new(corev1beta1.ShootPurposeEvaluation)
 		shootWithPurposeData, err := json.Marshal(shootWithPurpose)
 		Expect(err).NotTo(HaveOccurred())
 
@@ -257,7 +256,7 @@ var _ = Describe("Actuator", Ordered, func() {
 		BeforeEach(func() {
 			// Update shoot to have purpose evaluation
 			shootWithPurpose := shoot.DeepCopy()
-			shootWithPurpose.Spec.Purpose = ptr.To(corev1beta1.ShootPurposeEvaluation)
+			shootWithPurpose.Spec.Purpose = new(corev1beta1.ShootPurposeEvaluation)
 			shootWithPurposeData, err := json.Marshal(shootWithPurpose)
 			Expect(err).NotTo(HaveOccurred())
 
