@@ -110,7 +110,7 @@ func newShootObject(name, ingressProvider string) *gardencorev1beta1.Shoot {
 			},
 		},
 		Spec: gardencorev1beta1.ShootSpec{
-			Purpose: ptr.To(gardencorev1beta1.ShootPurposeEvaluation),
+			Purpose: new(gardencorev1beta1.ShootPurposeEvaluation),
 			CloudProfile: &gardencorev1beta1.CloudProfileReference{
 				Name: cloudProfileName,
 				Kind: cloudProfileKind,
