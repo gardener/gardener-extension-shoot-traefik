@@ -27,6 +27,13 @@ linters:
     - modernize
 
   settings:
+    modernize:
+      # embedlit rewrites `ObjectMeta: metav1.ObjectMeta{...}` to
+      # `ObjectMeta: {...}`, which is invalid for embedded (anonymous)
+      # fields such as metav1.ObjectMeta ("missing type in composite
+      # literal"). Disable it to avoid the false positive.
+      disable:
+        - embedlit
     revive:
       enable-all-rules: true
       rules:

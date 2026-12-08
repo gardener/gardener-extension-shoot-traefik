@@ -1,6 +1,6 @@
 module github.com/gardener/gardener-extension-shoot-traefik
 
-go 1.26.9
+go 1.27.4
 
 require (
 	github.com/gardener/gardener v1.155.2
