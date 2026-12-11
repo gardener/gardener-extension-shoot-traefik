@@ -35,10 +35,10 @@ extension:
     enable_scraping: true
     # Metrics server will bind to this address. Set this value to 0 in order to
     # disable metrics server.
-    bind_address: ":8080"
+    bind_address: ":{{ index .Values.usablePorts 0 }}"
   # Health settings
   health:
-    bind_address: ":8081"
+    bind_address: ":{{ index .Values.usablePorts 2 }}"
   # pprof settings. pprof is disabled by default ("0"); set a bind address
   # (e.g. "127.0.0.1:9090") to enable it for debugging.
   pprof:
@@ -199,3 +199,8 @@ volumeMounts: []
 nodeSelector: {}
 tolerations: []
 affinity: {}
+
+usablePorts:
+- 8080  # metrics
+- 10250 # webhook server
+- 8081  # healthcheck
