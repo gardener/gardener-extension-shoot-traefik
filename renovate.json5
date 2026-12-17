@@ -71,6 +71,28 @@
       "automerge": true
     },
     {
+      // Hold back kustomize in the tools module. kustomize >= v5.8.3 (api/kyaml >= v0.21.3)
+      // pulls in a k8s.io/kube-openapi that requires sigs.k8s.io/structured-merge-diff/v7,
+      // while k8s.io/apimachinery v0.37.x (required by helm) still uses structured-merge-diff/v6.
+      // As both tools share internal/tools/go.mod, `go tool helm` then fails to compile.
+      // Remove this rule once helm/apimachinery in internal/tools/go.mod use structured-merge-diff/v7.
+      matchManagers: ['gomod'],
+      matchFileNames: ['internal/tools/go.mod'],
+      matchPackageNames: ['sigs.k8s.io/kustomize/kustomize/v5'],
+      allowedVersions: '<5.8.3',
+    },
+    {
+      // See the rule above.
+      matchManagers: ['gomod'],
+      matchFileNames: ['internal/tools/go.mod'],
+      matchPackageNames: [
+        'sigs.k8s.io/kustomize/api',
+        'sigs.k8s.io/kustomize/kyaml',
+        'sigs.k8s.io/kustomize/cmd/config',
+      ],
+      allowedVersions: '<0.21.3',
+    },
+    {
       matchFileNames: [
         'chart/**',
         'cmd/**',
